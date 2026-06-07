@@ -1,0 +1,17 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<section class="form-card">
+    <h2>{{ form_title }}</h2>
+
+    <form method="post"{% if form_enctype %} enctype="{{ form_enctype }}"{% endif %}>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{{ submit_label }}</button>
+    </form>
+
+    {% if post %}
+    <p><a href="{{ post.get_absolute_url }}">Вернуться к теме</a></p>
+    {% endif %}
+</section>
+{% endblock %}

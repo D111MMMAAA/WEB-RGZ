@@ -1,0 +1,35 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<p>Форум предназначен для обсуждения бытовых вопросов жителей общежитий НГТУ.</p>
+<p>Сейчас в базе: {{ posts_count }} тем.</p>
+
+<p><a href="{% url 'forum:add_page' %}">Добавить новую тему</a></p>
+
+<ul class="posts">
+    {% for cat in categories_stats %}
+    <li>
+        <p><a href="{% url 'forum:category' cat.slug %}">{{ cat.name }}</a></p>
+        <p>Количество тем: {{ cat.posts_count }}</p>
+        {% if cat.safe_contact %}
+        <p>Комендант: {{ cat.safe_contact.commandant }}</p>
+        <p>Телефон: {{ cat.safe_contact.phone }}</p>
+        {% else %}
+        <p>Контактные данные пока не добавлены.</p>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+<section class="form-card">
+    <h2>Загрузка файла на сервер</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ upload_form.as_p }}
+        <button type="submit">Отправить файл</button>
+    </form>
+    {% if uploaded_file_url %}
+    <p>Файл загружен: <a href="{{ uploaded_file_url }}">{{ uploaded_file_url }}</a></p>
+    {% endif %}
+</section>
+{% endblock %}

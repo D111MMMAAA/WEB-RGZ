@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article class="post-card">
+    <h2>{{ post.title|capfirst }}</h2>
+    {% if post.photo %}
+    <p><img class="img-article-left" src="{{ post.photo.url }}" alt="{{ post.title }}"></p>
+    {% endif %}
+
+    <p>{{ post.summary|default:"Без описания" }}</p>
+    <p>{{ post.content }}</p>
+    <dl class="post-meta">
+        <div>
+            <dt>Автор темы</dt>
+            <dd>{{ post.author }}</dd>
+        </div>
+        <div>
+            <dt>Создатель</dt>
+            <dd>
+                {% if post.created_by %}
+                {{ post.created_by.get_full_name|default:post.created_by.username }}
+                {% else %}
+                не указан
+                {% endif %}
+            </dd>
+        </div>
+        <div>
+            <dt>Общежитие</dt>
+            <dd><a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a></dd>
+        </div>
+        <div>
+            <dt>Статус</dt>
+            <dd>{{ post.get_status_display }}</dd>
+        </div>
+        <div>
+            <dt>Создано</dt>
+            <dd>{{ post.created_at|date:"d.m.Y H:i" }}</dd>
+        </div>
+        <div>
+            <dt>Обновлено</dt>
+            <dd>{{ post.updated_at|date:"d.m.Y H:i" }}</dd>
+        </div>
+    </dl>
+
+    <p>
+        Теги:
+        {% for tag in post.tags.all %}
+        <a href="{{ tag.get_absolute_url }}">{{ tag.tag }}</a>{% if not forloop.last %}, {% endif %}
+        {% empty %}
+        нет тегов
+        {% endfor %}
+    </p>
+
+    {% if user.is_authenticated %}
+    <section class="post-actions">
+        <form method="post" action="{% url 'forum:post_reaction' post.slug 'like' %}">
+            {% csrf_token %}
+            <button type="submit" class="{% if user_reaction == 'like' %}button-active{% endif %}">
+                Нравится {{ reaction_counts.like }}
+            </button>
+        </form>
+        <form method="post" action="{% url 'forum:post_reaction' post.slug 'dislike' %}">
+            {% csrf_token %}
+            <button type="submit" class="{% if user_reaction == 'dislike' %}button-active{% endif %}">
+                Не нравится {{ reaction_counts.dislike }}
+            </button>
+        </form>
+    </section>
+    {% else %}
+    <p><a href="{% url 'users:login' %}?next={{ request.path }}">Войдите</a>, чтобы ставить реакции на темы.</p>
+    {% endif %}
+
+    <p class="post-actions">
+        {% if can_manage_post %}
+        <a href="{% url 'forum:edit_post' post.slug %}">Редактировать тему</a>
+        <a href="{% url 'forum:delete_post' post.slug %}">Удалить тему</a>
+        {% endif %}
+    </p>
+</article>
+
+<section class="comments-block">
+    <h3>Комментарии ({{ comments|length }})</h3>
+    {% if comments %}
+    <ul class="comment-list">
+        {% for comment in comments %}
+        <li class="comment-item">
+            <p class="comment-author">
+                {{ comment.author.get_full_name|default:comment.author.username }}
+                <span>{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+            </p>
+            <p>{{ comment.body|linebreaksbr }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Пока нет комментариев. Будьте первым, кто оставит сообщение.</p>
+    {% endif %}
+
+    {% if can_comment %}
+    <form method="post" action="{% url 'forum:add_comment' post.slug %}" class="comment-form">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit">Отправить комментарий</button>
+    </form>
+    {% else %}
+    <p><a href="{% url 'users:login' %}?next={{ request.path }}">Войдите</a>, чтобы оставить комментарий или поставить реакцию.</p>
+    {% endif %}
+</section>
+{% endblock %}

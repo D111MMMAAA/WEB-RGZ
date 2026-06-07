@@ -1,0 +1,115 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+{% include 'forum/includes/nav.html' %}
+
+{% if current_category %}
+<p>Показаны темы общежития: <strong>{{ current_category.name }}</strong></p>
+{% endif %}
+{% if current_tag %}
+<p>Показаны темы по тегу: <strong>{{ current_tag.tag }}</strong></p>
+{% endif %}
+
+<p>Всего тем: {{ paginator.count }}</p>
+<form method="get" class="filters">
+    <div class="form-row">
+        <label for="id_q">Поиск</label>
+        <input id="id_q" type="text" name="q" value="{{ current_query }}" placeholder="Например, прачечная">
+    </div>
+    <div class="form-row">
+        <label for="id_status">Статус</label>
+        <select id="id_status" name="status">
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if value == current_status %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="id_sort">Сортировка</label>
+        <select id="id_sort" name="sort">
+            {% for value, label in sort_choices %}
+            <option value="{{ value }}" {% if value == current_sort %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit">Применить</button>
+</form>
+
+<ul class="posts">
+    {% for p in posts %}
+    <li>
+        {% if p.photo %}
+        <p><img class="img-article-left thumb" src="{{ p.photo.url }}" alt="{{ p.title }}"></p>
+        {% endif %}
+        <h2>{{ p.title|capfirst }}</h2>
+        <p>{{ p.summary|default:"Без описания" }}</p>
+        <p>{{ p.content }}</p>
+        <p>Автор: {{ p.author }}</p>
+        <p>
+            Создатель:
+            {% if p.created_by %}
+            {{ p.created_by.get_full_name|default:p.created_by.username }}
+            {% else %}
+            не указан
+            {% endif %}
+        </p>
+        <p>Общежитие: <a href="{{ p.category.get_absolute_url }}">{{ p.category.name }}</a></p>
+        <p>Статус: <strong>{{ p.get_status_display }}</strong></p>
+        <p>
+            Теги:
+            {% for tag in p.tags.all %}
+            <a href="{{ tag.get_absolute_url }}">{{ tag.tag }}</a>{% if not forloop.last %}, {% endif %}
+            {% empty %}
+            нет тегов
+            {% endfor %}
+        </p>
+        <p>Создано: {{ p.created_at|date:"d.m.Y H:i" }}</p>
+        <p>
+            <a href="{% url 'forum:post' p.slug %}">Читать тему</a>
+            {% if p.created_by == user or user.is_staff %}
+            <a href="{% url 'forum:edit_post' p.slug %}">Редактировать</a>
+            {% endif %}
+        </p>
+        {% if p.created_by == user or user.is_staff %}
+        <form method="post" action="{% url 'forum:delete_post' p.slug %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="link-button">Удалить</button>
+        </form>
+        {% endif %}
+        {% if not forloop.last %}<hr>{% endif %}
+    </li>
+    {% empty %}
+    <li>По заданным параметрам темы не найдены.</li>
+    {% endfor %}
+</ul>
+
+{% if page_obj.has_other_pages %}
+<nav class="list-pages">
+    <ul>
+        {% if page_obj.has_previous %}
+        <li class="page-num">
+            <a href="?{{ page_query }}page={{ page_obj.previous_page_number }}">&lt;</a>
+        </li>
+        {% endif %}
+
+        {% for p in paginator.page_range %}
+        {% if page_obj.number == p %}
+        <li class="page-num page-num-selected">{{ p }}</li>
+        {% elif p >= page_obj.number|add:-2 and p <= page_obj.number|add:2 %}
+        <li class="page-num">
+            <a href="?{{ page_query }}page={{ p }}">{{ p }}</a>
+        </li>
+        {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="page-num">
+            <a href="?{{ page_query }}page={{ page_obj.next_page_number }}">&gt;</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% include 'forum/includes/nav.html' %}
+{% endblock %}

@@ -1,0 +1,13 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<section class="danger-zone">
+    <h2>Удаление темы</h2>
+    <p>Вы уверены, что хотите удалить тему «{{ post.title }}»?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="link-button">Удалить</button>
+    </form>
+    <p><a href="{{ post.get_absolute_url }}">Отмена</a></p>
+</section>
+{% endblock %}

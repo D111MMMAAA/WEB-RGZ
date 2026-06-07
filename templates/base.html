@@ -1,0 +1,51 @@
+﻿{% load static %}
+{% load forum_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title|default:"Форум"|capfirst }}</title>
+    <link rel="stylesheet" href="{% static 'forum/css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>{{ title|default:"Форум"|capfirst }}</h1>
+        <ul class="menu">
+            <li><a href="{% url 'forum:index' %}">Главная</a></li>
+            {% for m in menu %}
+            <li><a href="{% url m.url_name %}">{{ m.title }}</a></li>
+            {% endfor %}
+
+            {% if user.is_authenticated %}
+            <li class="last"><a href="{% url 'users:profile' %}">{{ user.username }}</a> | <a href="{% url 'users:logout' %}">Выйти</a></li>
+            {% else %}
+            <li class="last"><a href="{% url 'users:login' %}">Войти</a> | <a href="{% url 'users:register' %}">Регистрация</a></li>
+            {% endif %}
+        </ul>
+    </header>
+
+    {% if messages %}
+    <section class="messages" aria-live="polite">
+        {% for message in messages %}
+        <p class="message message-{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <aside>
+        <h3>Общежития</h3>
+        <ul class="categories">
+            {% if not cat_selected %}
+            <li class="selected">Все общежития</li>
+            {% else %}
+            <li><a href="{% url 'forum:index' %}">Все общежития</a></li>
+            {% endif %}
+            {% show_categories cat_selected %}
+        </ul>
+    </aside>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

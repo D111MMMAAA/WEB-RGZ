@@ -1,0 +1,35 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<h1>Профиль</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {% if user.photo %}
+    <p><img class="img-article-left" src="{{ user.photo.url }}" alt="{{ user.username }}"></p>
+    {% else %}
+    <p><img class="img-article-left" src="/media/users/default.png" alt="default user image"></p>
+    {% endif %}
+
+    <div class="form-error">{{ form.non_field_errors }}</div>
+    {% for f in form %}
+    <p><label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}: </label>{{ f }}</p>
+    <div class="form-error">{{ f.errors }}</div>
+    {% endfor %}
+
+    <p>
+        Статус входа:
+        {% if user.is_social_auth_user %}
+        через соцсети
+        {% else %}
+        обычный
+        {% endif %}
+    </p>
+
+    <p><button type="submit">Сохранить</button></p>
+</form>
+
+<hr>
+<p><a href="{% url 'users:password_change' %}">Сменить пароль</a></p>
+{% endblock %}

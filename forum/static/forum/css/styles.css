@@ -1,0 +1,282 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 24px;
+    line-height: 1.5;
+    color: #2a2a2a;
+    background: #f5f7fa;
+}
+
+header,
+aside,
+main {
+    max-width: 900px;
+    margin: 0 auto 16px;
+    background: #ffffff;
+    border: 1px solid #e3e7ee;
+    border-radius: 10px;
+    padding: 16px 18px;
+}
+
+.messages {
+    max-width: 900px;
+    margin: 0 auto 16px;
+}
+
+.message {
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+.message-success {
+    background: #edf8ee;
+    border-color: #b9dfbf;
+    color: #20603a;
+}
+
+.message-error {
+    background: #fdecec;
+    border-color: #f0b5b5;
+    color: #8d2323;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    color: #1d3557;
+}
+
+.menu,
+.categories,
+.posts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li,
+.categories li {
+    margin: 8px 0;
+}
+
+.posts li {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1px solid #e7ebf1;
+    border-radius: 8px;
+    background: #fbfcfe;
+}
+
+.post-card,
+.comments-block {
+    border: 1px solid #e7ebf1;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.post-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.post-meta div {
+    padding: 10px 12px;
+    border: 1px solid #e7ebf1;
+    border-radius: 8px;
+    background: #fbfcfe;
+}
+
+.post-meta dt {
+    font-weight: 700;
+    color: #1d3557;
+    margin-bottom: 4px;
+}
+
+.post-meta dd {
+    margin: 0;
+}
+
+.post-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.post-actions form {
+    margin: 0;
+}
+
+.post-actions button,
+.post-actions a,
+.comment-form button {
+    width: auto;
+}
+
+.button-active {
+    background: #e6f0fb;
+    color: #1d3557;
+    border: 1px solid #8ca8ca;
+}
+
+.comment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.comment-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #e7ebf1;
+}
+
+.comment-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.comment-author {
+    margin: 0 0 8px;
+    font-weight: 700;
+    color: #1d3557;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.comment-author span {
+    font-weight: 400;
+    color: #68758a;
+}
+
+.selected {
+    font-weight: 700;
+    color: #1d3557;
+}
+
+a {
+    color: #1f5fa5;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #d7dce5;
+    margin: 12px 0 0;
+}
+
+form {
+    margin: 16px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input,
+textarea,
+select,
+button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #cfd6e0;
+    border-radius: 8px;
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: #1f5fa5;
+    color: #ffffff;
+    border: 0;
+}
+
+.filters,
+.form-card,
+.danger-zone {
+    border: 1px solid #e7ebf1;
+    border-radius: 8px;
+    padding: 14px;
+    background: #fbfcfe;
+}
+
+.form-row {
+    margin-bottom: 12px;
+}
+
+.inline-form {
+    margin: 8px 0 0;
+}
+
+.inline-form button,
+.link-button {
+    width: auto;
+    background: #ffffff;
+    color: #b23a48;
+    border: 1px solid #b23a48;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.actions a,
+.actions button {
+    width: auto;
+}
+
+.img-article-left {
+    max-width: 320px;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #d7dce5;
+}
+
+.thumb {
+    max-width: 180px;
+}
+
+.list-pages ul {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.page-num {
+    min-width: 34px;
+    text-align: center;
+    border: 1px solid #cfd6e0;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.page-num a {
+    display: block;
+    padding: 6px 10px;
+}
+
+.page-num-selected {
+    padding: 6px 10px;
+    font-weight: 700;
+    color: #1d3557;
+    background: #edf2fb;
+}
